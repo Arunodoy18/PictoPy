@@ -188,7 +188,7 @@ def _validate_embedding(embedding: NDArray, min_norm: float = 1e-6) -> bool:
 def cluster_util_cluster_all_face_embeddings(
     eps: float = 0.75,
     min_samples: int = 2,
-    similarity_threshold: float = 0.85,
+    similarity_threshold: float = 0.8,
     merge_threshold: float = None,
 ) -> List[ClusterResult]:
     """
@@ -197,7 +197,7 @@ def cluster_util_cluster_all_face_embeddings(
     Args:
         eps: DBSCAN epsilon parameter for maximum distance between samples (default: 0.75)
         min_samples: DBSCAN minimum samples parameter for core points (default: 2)
-        similarity_threshold: Minimum similarity to consider same person (default: 0.85, range: 0.75-0.90)
+        similarity_threshold: Minimum similarity to consider same person (default: 0.8, aligned with incremental assignment and face search)
         merge_threshold: Similarity threshold for post-clustering merge (default: None, uses similarity_threshold)
 
     Returns:

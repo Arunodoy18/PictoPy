@@ -7,7 +7,11 @@ MODEL_EXPORTS_PATH = "app/models/ONNX_Exports"
 # Microservice URLs
 SYNC_MICROSERVICE_URL = "http://localhost:52124"
 
-CONFIDENCE_PERCENT = 0.6
+# Face similarity threshold for face search
+# Aligned with incremental cluster assignment threshold to ensure search results
+# match faces that would actually be assigned to the same cluster
+# Range: 0.0 (any match) to 1.0 (exact match)
+CONFIDENCE_PERCENT = 0.8
 # Object Detection Models:
 SMALL_OBJ_DETECTION_MODEL = f"{MODEL_EXPORTS_PATH}/YOLOv11_Small.onnx"
 NANO_OBJ_DETECTION_MODEL = f"{MODEL_EXPORTS_PATH}/YOLOv11_Nano.onnx"
